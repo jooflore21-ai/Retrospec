@@ -45,7 +45,14 @@ Decisoes:
 ## Resultados de desempenho (RNF05)
 Rodar `python benchmark.py` e colar a tabela de `resultados_benchmark.md` aqui:
 
-(preencher apos rodar)
+Medido em 7/12/2026: Cassandra 5.0 em Docker (1 no, RF=1), 500 amostras por operacao, Windows 11.
+
+| Operacao | Amostras | Media (ms) | Mediana (ms) | P95 (ms) | Max (ms) |
+|---|---|---|---|---|---|
+| Gravacao de reproducao (RF02) | 500 | 5.16 | 4.94 | 6.80 | 8.30 |
+| Consulta de retrospectiva (RF04) | 500 | 7.21 | 6.20 | 14.08 | 29.33 |
+
+No modo "Ao vivo" do painel a gravacao sustentou ~9,8 reproducoes/s com latencia media de ~5 ms.
 
 ## Painel (app/painel.py)
 Secoes: **Arquitetura** (diagramas: pergunta -> tabela e caminho da gravacao), **Ao vivo** (simulador embutido; atualiza a cada 2 s com
