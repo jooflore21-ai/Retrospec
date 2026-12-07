@@ -1,0 +1,4 @@
+cassandra-driver>=3.29
+streamlit>=1.50
+pandas>=2.0
+pyasyncore>=1.0.4; python_version >= "3.12"
