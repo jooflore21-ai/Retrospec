@@ -37,7 +37,7 @@ def registrar_altair():
     def raw():
         return {
             "config": {
-                "background": "transparent",
+                "background": "transparent", "padding": {"left": 4, "right": 28, "top": 6, "bottom": 6}, "autosize": {"type": "fit", "contains": "padding"},
                 "view": {"stroke": "transparent"},
                 "font": "Archivo",
                 "title": {"font": "Big Shoulders Display", "fontSize": 22, "fontWeight": 900, "anchor": "start",
@@ -157,6 +157,18 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
 [data-testid="stAlert"] * {{ color: var(--preto) !important; }}
 [class*="st-key-cab_topo"] [data-testid="stButtonGroup"] {{ margin-right: 0; max-width: 100%; }}
 
+
+[data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {{ box-sizing: border-box; width: calc(100% - 36px) !important; margin-left: 6px; overflow: visible !important; }}
+
+/* ---------- controle segmentado (fora do cabecalho) ---------- */
+[data-testid="stMain"] [data-testid="stButtonGroup"] button[data-variant="segmented_control"] {{
+    border: 1px solid rgba(10,10,10,.3) !important; background: var(--osso-claro) !important; color: var(--preto) !important;
+    font-family: var(--corpo) !important; font-weight: 600 !important; padding: 0.35rem 1rem !important; }}
+[data-testid="stMain"] [data-testid="stButtonGroup"] button[data-variant="segmented_control"]:first-of-type {{ border-radius: 10px 0 0 10px !important; }}
+[data-testid="stMain"] [data-testid="stButtonGroup"] button[data-variant="segmented_control"]:last-of-type {{ border-radius: 0 10px 10px 0 !important; }}
+[data-testid="stMain"] [data-testid="stButtonGroup"] button[data-variant="segmented_control"][aria-checked="true"] {{
+    background: var(--preto) !important; color: var(--laranja) !important; border-color: var(--preto) !important; }}
+[data-testid="stMain"] [data-testid="stButtonGroup"] button[data-variant="segmented_control"] p {{ font-family: var(--corpo) !important; color: inherit !important; }}
 
 /* ---------- kpis, cards e blocos (classes usadas pelo painel) ---------- */
 .badge-row {{ display: flex; flex-wrap: wrap; gap: 0.4rem; }}

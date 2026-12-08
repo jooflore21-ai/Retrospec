@@ -81,12 +81,14 @@ CSS = """
 [class*="st-key-sl_"] .ap-lista { font-size: clamp(1.05rem, 1.7vw, 1.4rem); line-height: 1.45; max-width: 62ch; padding-left: 1.2rem; }
 [class*="st-key-sl_"] .ap-lista li { margin-bottom: 0.55rem; }
 [class*="st-key-sl_dark_fecho"] .ap-lista li::marker { color: var(--laranja); }
-.ap-rail { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 50; display: none; flex-direction: column;
+.ap-rail { position: fixed; right: 14px; opacity: 0; pointer-events: auto; transform-origin: right; transition: opacity .2s, translate .2s; translate: 24px 0; top: 50%; transform: translateY(-50%); z-index: 50; display: none; flex-direction: column;
     gap: 2px; background: var(--osso-claro); border: 1px solid rgba(10,10,10,.16); padding: 6px; box-shadow: 0 2px 14px rgba(10,10,10,.08); }
+.ap-rail::before { content: ""; position: absolute; inset: -90px -14px -90px -110px; }
+.ap-rail:hover, .ap-rail:focus-within { opacity: 1; translate: 0 0; }
 .ap-rail a { font-family: var(--display); font-size: 1rem; font-weight: 800;  color: var(--preto);
     text-decoration: none; padding: 3px 10px; white-space: nowrap; }
 .ap-rail a:hover, .ap-rail a:focus-visible { background: var(--grad); outline: none; }
-@media (min-width: 1280px) { .ap-rail { display: flex; } }
+@media (min-width: 900px) { .ap-rail { display: flex; } }
 .ap-ancora { position: relative; top: 0; height: 0; }
 </style>
 """
