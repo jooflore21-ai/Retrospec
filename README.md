@@ -55,10 +55,12 @@ Medido em 7/12/2026: Cassandra 5.0 em Docker (1 no, RF=1), 500 amostras por oper
 No modo "Ao vivo" do painel a gravacao sustentou ~9,8 reproducoes/s com latencia media de ~5 ms.
 
 ## Painel (app/painel.py)
-Secoes: **Arquitetura** (diagramas: pergunta -> tabela e caminho da gravacao), **Ao vivo** (simulador embutido; atualiza a cada 2 s com
-vazao, latencia, feed animado, retrospectiva do usuario em foco subindo e diagrama pulsando),
-**Retrospectiva do usuario** (contagem animada dos minutos + top 5), **Musica por dia**, **Pergunta 4** (erro -> tabela nova -> consulta)
-e **Desempenho** (benchmark com tabela e histograma; os numeros vao para a secao abaixo).
+O cabecalho fixo tem dois modos: **Apresentacao** e **Demonstracao**.
+
+- **Apresentacao** (tela inicial): paginas que rolam, na ordem do roteiro (abertura, banco, gravacao, ultimas 20, retrospectiva, musica por dia, Pergunta 4, desempenho, fechamento). Responde as perguntas da banca com dados ao vivo do Cassandra. Um indice lateral aparece ao passar o mouse na borda direita.
+- **Demonstracao**: abas **Ao vivo** (simulador embutido; vazao, latencia, feed e retrospectiva em foco), **Retrospectiva** (minutos + top 5), **Musica por dia**, **Pergunta 4** (erro -> tabela nova -> consulta), **Desempenho** (benchmark com tabela e histograma) e **Arquitetura** (diagramas pergunta -> tabela).
+
+Tema em `app/tema.py` (preto, laranja e osso; fontes Big Shoulders Display e Archivo em `app/fontes/`, sem depender de internet). Logo em `app/logo_retrospectiva.svg`.
 
 ## Roteiro da apresentacao
 1. `docker ps` + `DESCRIBE TABLES` no cqlsh: banco funcionando, 6 tabelas e a ideia "uma tabela por pergunta".
@@ -67,4 +69,4 @@ e **Desempenho** (benchmark com tabela e histograma; os numeros vao para a secao
 4. Fechar com os numeros do benchmark e a comparacao com o relacional que travou (escrita sem lock, contadores sem SUM em milhoes de linhas).
 
 ## Capturas de tela (entregavel)
-Salvar em `prints/`: schema aplicado, seed, as 4 perguntas da banca, benchmark e painel.
+Salvar em `prints/`: schema aplicado, seed, as 4 perguntas da banca, benchmark e painel (apresentacao e cada aba da demonstracao, em desktop; o painel tambem funciona no celular).
