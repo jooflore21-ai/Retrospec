@@ -1,7 +1,9 @@
 """Camada de acesso ao Cassandra: RF01 a RF05.
 Todas as consultas sao prepared statements e nenhuma usa ALLOW FILTERING.
 """
-from datetime import date, datetime, timedelta
+from collections import defaultdict, deque
+from datetime import date, datetime, timedelta, timezone
+from threading import Lock
 
 from cassandra.query import BatchStatement, BatchType
 
@@ -9,6 +11,10 @@ from cassandra.query import BatchStatement, BatchType
 class Repositorio:
     def __init__(self, session):
         self.s = session
+        # Ultimos instantes gravados por usuario: evita duas reproducoes na mesma chave primaria
+        # (usuario_id, ano_mes, tocada_em), que o Cassandra trataria como sobrescrita (upsert).
+        self._recentes = defaultdict(lambda: deque(maxlen=512))
+        self._lock_recentes = Lock()
         p = session.prepare
         # RF01
         self.ins_usuario = p("INSERT INTO usuarios (usuario_id, nome, email, cidade, criado_em) VALUES (?, ?, ?, ?, ?)")
@@ -62,6 +68,20 @@ class Repositorio:
         return list(self.s.execute(self.sel_musicas))
 
     # ---------- RF02 ----------
+    def _instante_unico(self, usuario_id, tocada_em):
+        """Garante tocada_em unico por usuario (precisao de 1 ms, a do tipo timestamp).
+
+        Duas reproducoes do mesmo usuario no mesmo instante teriam a mesma chave e a segunda
+        sobrescreveria a primeira no historico, enquanto os contadores subiriam duas vezes.
+        """
+        tocada_em = tocada_em.replace(microsecond=(tocada_em.microsecond // 1000) * 1000)
+        with self._lock_recentes:
+            usados = self._recentes[usuario_id]
+            while tocada_em in usados:
+                tocada_em += timedelta(milliseconds=1)
+            usados.append(tocada_em)
+        return tocada_em
+
     def registrar_reproducao(self, usuario_id, musica, tocada_em, segundos_ouvidos):
         """Grava o historico e atualiza os 3 contadores na mesma operacao da aplicacao.
 
@@ -69,6 +89,7 @@ class Repositorio:
         entao sao dois batches: um normal (historico) e um BatchType.COUNTER (contadores).
         `musica` precisa ter musica_id, titulo e artista.
         """
+        tocada_em = self._instante_unico(usuario_id, tocada_em)
         ano = tocada_em.year
         ano_mes = tocada_em.strftime("%Y-%m")
         dia = tocada_em.date()
@@ -133,5 +154,6 @@ class Repositorio:
 
 
 def agora_utc():
-    """datetime ingenuo em UTC (e assim que o driver grava timestamp)."""
-    return datetime.utcnow().replace(microsecond=0)
+    """datetime ingenuo em UTC, com precisao de milissegundos (e assim que o driver grava timestamp)."""
+    agora = datetime.now(timezone.utc).replace(tzinfo=None)
+    return agora.replace(microsecond=(agora.microsecond // 1000) * 1000)

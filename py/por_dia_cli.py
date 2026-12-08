@@ -13,12 +13,16 @@ def main():
     ap.add_argument("musica")
     ap.add_argument("--dias", type=int, default=7)
     a = ap.parse_args()
+    if a.dias < 1:
+        ap.error("--dias deve ser >= 1")
     cluster, session = conectar()
     repo = Repositorio(session)
     hoje = agora_utc().date()
     m = repo.obter_musica(a.musica)
+    if m is None:
+        raise SystemExit(f"Musica {a.musica} nao encontrada.")
     print(f"\n{m.titulo} - {m.artista}")
-    for dia, vezes in repo.tocadas_por_dia(a.musica, hoje - timedelta(days=a.dias), hoje):
+    for dia, vezes in repo.tocadas_por_dia(a.musica, hoje - timedelta(days=a.dias - 1), hoje):
         print(f"  {dia:%d/%m}  {'#' * vezes} {vezes}")
     cluster.shutdown()
 
