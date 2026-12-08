@@ -39,7 +39,7 @@ CSS = """
     scroll-snap-align: start;
     min-height: min(82vh, 760px); border-radius: 22px;
     padding: clamp(1.4rem, 3.2vw, 3rem);
-    margin: 1.4rem 0 2rem;
+    margin: 1.4rem 0 2rem; margin-right: clamp(0px, 8vw, 130px);
     background: var(--osso-claro);
     border: 1px solid rgba(10,10,10,.16);
     box-shadow: 0 2px 14px rgba(10,10,10,.08);
