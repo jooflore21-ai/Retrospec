@@ -12,6 +12,7 @@ import types
 from datetime import timedelta
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "py"))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import altair as alt  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -20,6 +21,7 @@ from cassandra import InvalidRequest  # noqa: E402
 
 from config import ANO, conectar  # noqa: E402
 from repositorio import Repositorio, agora_utc  # noqa: E402
+from apresentacao import render as render_apresentacao  # noqa: E402
 
 # Paleta validada para contraste WCAG 2.1 AA/AAA sobre fundo claro (#ffffff / #f8fafc)
 AZUL = "#16324f"       # Contraste ~12.5:1
@@ -28,6 +30,7 @@ ARDOSIA = "#475569"    # Contraste ~7.5:1 para textos secundarios/bordas
 VERM = "#9b2c2c"       # Contraste ~7.7:1 para alertas/erros
 
 SECOES = [
+    "Apresentacao",
     "Arquitetura",
     "Ao vivo",
     "Retrospectiva do usuario",
@@ -36,6 +39,7 @@ SECOES = [
     "Desempenho",
 ]
 ROTULOS_SECOES = {
+    "Apresentacao": "🎤 Apresentação",
     "Arquitetura": "🏗️ Arquitetura",
     "Ao vivo": "📡 Ao vivo",
     "Retrospectiva do usuario": "🎧 Retrospectiva",
@@ -626,7 +630,11 @@ with st.sidebar:
 st.divider()
 
 # ================================================================== 1. ARQUITETURA
-if pagina == "Arquitetura":
+if pagina == "Apresentacao":
+    render_apresentacao(repo, USUARIOS, MUSICAS, uid, ANO)
+
+# ================================================================== 1. ARQUITETURA
+elif pagina == "Arquitetura":
     st.title("Uma tabela por pergunta")
     st.markdown(
         "No Cassandra a modelagem nasce das consultas: **cada pergunta tem sua própria tabela** "
