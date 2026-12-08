@@ -71,10 +71,10 @@ html, body, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 header[data-testid="stHeader"], [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {{ display: none; }}
 .block-container {{ padding: 0 0.9rem 3rem !important; max-width: 1240px !important; }}
 @media (min-width: 768px) {{ .block-container {{ padding: 0 2rem 3rem !important; }} }}
-hr {{ border: 0 !important; border-top: 3px solid var(--preto) !important; margin: 1rem 0 !important; opacity: 1 !important; }}
+hr {{ border: 0 !important; border-top: 1px solid rgba(10,10,10,.16) !important; margin: 1rem 0 !important; opacity: 1 !important; }}
 
 h1, h2, h3, h4 {{
-    font-family: var(--display) !important; font-weight: 900 !important; text-transform: uppercase;
+    font-family: var(--display) !important; font-weight: 900 !important; 
     letter-spacing: 0.005em; line-height: 0.98 !important; color: var(--preto); text-wrap: balance;
 }}
 h1 {{ font-size: clamp(2.4rem, 5vw, 4rem) !important; }}
@@ -82,7 +82,7 @@ h2 {{ font-size: clamp(1.9rem, 3.4vw, 2.8rem) !important; }}
 h3 {{ font-size: clamp(1.4rem, 2.4vw, 1.9rem) !important; }}
 a {{ color: var(--laranja-txt); }}
 code {{ font-family: ui-monospace, Consolas, monospace; background: var(--osso-claro); color: var(--preto);
-    border: 1.5px solid var(--preto); border-radius: 0; padding: 0.02rem 0.35rem; font-size: 0.88em; }}
+    border: 1.5px solid var(--preto); border-radius: 14px; padding: 0.02rem 0.35rem; font-size: 0.88em; }}
 
 /* ---------- foco visivel e alvos de toque ---------- */
 button[kind], div[data-baseweb="select"] > div {{ min-height: 46px !important; }}
@@ -92,22 +92,22 @@ button:focus-visible, [tabindex]:focus-visible, input:focus-visible {{
 
 /* ---------- botoes ---------- */
 button[data-testid^="stBaseButton"] {{
-    border: 3px solid var(--preto) !important; border-radius: 0 !important;
-    font-family: var(--display) !important; font-weight: 800 !important; text-transform: uppercase;
-    letter-spacing: 0.04em; font-size: 1.1rem !important; box-shadow: 4px 4px 0 var(--preto);
+    border: 1px solid rgba(10,10,10,.16) !important; border-radius: 10px !important;
+    font-family: var(--display) !important; font-weight: 800 !important; 
+    letter-spacing: 0.04em; font-size: 1.1rem !important; box-shadow: 0 2px 14px rgba(10,10,10,.08);
     transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1);
 }}
 button[data-testid="stBaseButton-secondary"] {{ background: var(--osso-claro) !important; color: var(--preto) !important; }}
 button[data-testid="stBaseButton-primary"] {{ background: var(--laranja) !important; color: var(--preto) !important; }}
-button[data-testid^="stBaseButton"]:hover {{ transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--preto); }}
-button[data-testid^="stBaseButton"]:active {{ transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--preto); }}
+button[data-testid^="stBaseButton"]:hover {{  box-shadow: 0 2px 14px rgba(10,10,10,.08); }}
+button[data-testid^="stBaseButton"]:active {{  box-shadow: 0 2px 14px rgba(10,10,10,.08); }}
 button[data-testid^="stBaseButton"] p {{ font-family: var(--display) !important; font-size: 1.1rem !important; }}
 
 /* ---------- campos ---------- */
 div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testid="stNumberInput"] input {{
-    border: 3px solid var(--preto) !important; border-radius: 0 !important; background: var(--osso-claro) !important; }}
+    border: 1px solid rgba(10,10,10,.16) !important; border-radius: 10px !important; background: var(--osso-claro) !important; }}
 [data-testid="stWidgetLabel"] p {{ font-weight: 700; color: var(--preto); }}
-[data-testid="stSlider"] [role="slider"] {{ background: var(--laranja) !important; border: 3px solid var(--preto); }}
+[data-testid="stSlider"] [role="slider"] {{ background: var(--laranja) !important; border: 1px solid rgba(10,10,10,.16); }}
 
 /* ---------- cabecalho fixo: marca + troca de modo ---------- */
 [data-testid="stLayoutWrapper"]:has(> .st-key-cab) {{ position: sticky; top: 0; z-index: 999; margin: 0 -2rem; }}
@@ -117,7 +117,7 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
     flex-direction: row !important; align-items: center !important; gap: 1.2rem !important;
     border-bottom: 4px solid var(--laranja);
 }}
-[class*="st-key-cab_secoes"] {{ background: var(--osso); border-bottom: 3px solid var(--preto); padding: 0.6rem 2rem; gap: 0.4rem !important; }}
+[class*="st-key-cab_secoes"] {{ background: var(--osso); border-bottom: 1px solid rgba(10,10,10,.16); padding: 0.6rem 2rem; gap: 0.4rem !important; }}
 @media (max-width: 767px) {{
     [data-testid="stLayoutWrapper"]:has(> .st-key-cab) {{ margin: 0 -0.9rem; }}
     [class*="st-key-cab_topo"] {{ padding: 0.5rem 0.9rem; flex-wrap: wrap; }}
@@ -130,25 +130,25 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
 [class*="st-key-cab_topo"] [role="radiogroup"] {{ flex-wrap: nowrap !important; width: auto !important; gap: 0 !important; }}
 [class*="st-key-cab_topo"] [data-testid="stWidgetLabel"] {{ display: none; }}
 [class*="st-key-cab_topo"] button[role="radio"] {{ border: 3px solid #ffffff !important; box-shadow: none !important;
-    border-radius: 0 !important; background: transparent !important; color: #ffffff !important;
-    font-family: var(--display) !important; font-weight: 800 !important; text-transform: uppercase;
-    letter-spacing: 0.05em; padding: 0.15rem 0.8rem !important; margin: 0 -3px 0 0 !important; }}
+    border-radius: 10px !important; background: transparent !important; color: #ffffff !important;
+    font-family: var(--display) !important; font-weight: 800 !important; 
+    letter-spacing: 0.05em; padding: 0.15rem 0.8rem !important; margin: 0 6px 6px 0 !important; }}
 [class*="st-key-cab_topo"] button[role="radio"] p {{ font-family: var(--display) !important; font-size: 1.1rem !important; color: inherit !important; }}
 [class*="st-key-cab_topo"] button[role="radio"][aria-checked="true"] {{
     background: var(--laranja) !important; color: var(--preto) !important; border-color: var(--laranja) !important; z-index: 1; }}
 [class*="st-key-cab_secoes"] [data-testid="stWidgetLabel"] {{ display: none; }}
 [class*="st-key-cab_secoes"] [role="radiogroup"] {{ flex-wrap: wrap; gap: 0 !important; }}
 [class*="st-key-cab_secoes"] button[role="radio"] {{
-    border: 3px solid var(--preto) !important; box-shadow: none !important; background: transparent !important;
-    color: var(--preto) !important; border-radius: 0 !important; margin: 0 -3px 0 0 !important; padding: 0.15rem 1rem !important; }}
+    border: 1px solid rgba(10,10,10,.16) !important; box-shadow: none !important; background: transparent !important;
+    color: var(--preto) !important; border-radius: 10px !important; margin: 0 6px 6px 0 !important; padding: 0.15rem 1rem !important; }}
 [class*="st-key-cab_secoes"] button[role="radio"] p {{ font-family: var(--display) !important; font-size: 1.15rem !important;
-    text-transform: uppercase; color: inherit !important; }}
+     color: inherit !important; }}
 [class*="st-key-cab_secoes"] button[role="radio"][aria-checked="true"] {{ background: var(--preto) !important; color: var(--laranja) !important; z-index: 1; }}
 
 [class*="st-key-cab"] button[role="radio"], [class*="st-key-cab"] button[role="radio"] > div, [class*="st-key-cab"] button[role="radio"] p {{
     max-width: none !important; overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important; }}
-[data-testid="stAlert"] {{ background: var(--osso-claro) !important; border: 3px solid var(--preto) !important;
-    border-left: 12px solid var(--laranja) !important; border-radius: 0 !important; }}
+[data-testid="stAlert"] {{ background: var(--osso-claro) !important; border: 1px solid rgba(10,10,10,.16) !important;
+    border-left: 5px solid var(--laranja) !important; border-radius: 10px !important; }}
 [data-testid="stAlert"], [data-testid="stAlert"] > div, [data-testid="stAlertContainer"] {{ background: var(--osso-claro) !important; }}
 [data-testid="stAlert"] * {{ color: var(--preto) !important; }}
 [class*="st-key-cab_topo"] [data-testid="stButtonGroup"] {{ margin-right: 0; max-width: 100%; }}
@@ -157,26 +157,26 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
 /* ---------- kpis, cards e blocos (classes usadas pelo painel) ---------- */
 .badge-row {{ display: flex; flex-wrap: wrap; gap: 0.4rem; }}
 .badge {{ display: inline-flex; padding: 0.2rem 0.6rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.04em; background: var(--osso-claro); border: 2px solid var(--preto); color: var(--preto); }}
+    letter-spacing: 0.04em; background: var(--osso-claro); border: 1px solid rgba(10,10,10,.16); color: var(--preto); }}
 .badge--ok {{ background: var(--laranja); }}
 .kpi-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 0.8rem 0 1.1rem; }}
 @media (min-width: 768px) {{ .kpi-grid {{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }} }}
-.kpi-card {{ background: var(--osso-claro); border: 3px solid var(--preto); border-radius: 0; padding: 0.7rem 0.9rem;
-    box-shadow: 5px 5px 0 var(--preto); }}
+.kpi-card {{ background: var(--osso-claro); border: 1px solid rgba(10,10,10,.16); border-radius: 14px; padding: 0.7rem 0.9rem;
+    box-shadow: 0 2px 14px rgba(10,10,10,.08); }}
 .kpi-card__label {{ font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
     color: var(--suave); margin-bottom: 0.2rem; }}
 .kpi-card__val {{ font-family: var(--display); font-weight: 900; font-size: clamp(1.25rem, 1.9vw, 2.1rem); line-height: 1.05;
     color: var(--preto); font-variant-numeric: tabular-nums; overflow-wrap: break-word; hyphens: auto; }}
 .kpi-card__delta {{ display: inline-block; margin-top: 0.35rem; font-size: 0.78rem; font-weight: 800; color: var(--preto);
-    background: var(--laranja); border: 2px solid var(--preto); padding: 0.05rem 0.45rem; }}
+    background: var(--laranja); border: 1px solid rgba(10,10,10,.16); padding: 0.05rem 0.45rem; }}
 
 @keyframes cardReveal {{ from {{ opacity: 0; transform: translateY(10px); }} to {{ opacity: 1; transform: none; }} }}
-.wrapped-hero {{ background: var(--preto); color: #ffffff; border: 3px solid var(--preto); border-radius: 0;
-    padding: 1.3rem 1.3rem; margin: 0.7rem 0 1.1rem; box-shadow: 8px 8px 0 var(--laranja);
+.wrapped-hero {{ background: var(--preto); color: #ffffff; border: 1px solid rgba(10,10,10,.16); border-radius: 14px;
+    padding: 1.3rem 1.3rem; margin: 0.7rem 0 1.1rem; box-shadow: 0 8px 30px rgba(10,10,10,.18);
     animation: cardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1); }}
-.wrapped-hero__eyebrow {{ font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--laranja); font-weight: 800; }}
+.wrapped-hero__eyebrow {{ font-size: 0.8rem;  letter-spacing: 0.1em; color: var(--laranja); font-weight: 800; }}
 .wrapped-hero__big {{ font-family: var(--display); font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 900; line-height: 0.95;
-    margin: 0.25rem 0; font-variant-numeric: tabular-nums; text-transform: uppercase; }}
+    margin: 0.25rem 0; font-variant-numeric: tabular-nums;  }}
 .wrapped-hero__grid {{ display: grid; grid-template-columns: 1fr; gap: 0.7rem; margin-top: 1rem; padding-top: 0.9rem;
     border-top: 2px solid var(--laranja); }}
 @media (min-width: 640px) {{ .wrapped-hero__grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
@@ -186,20 +186,20 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
 .schema-grid {{ display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin: 0.8rem 0 1.1rem; }}
 @media (min-width: 640px) {{ .schema-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
 @media (min-width: 1024px) {{ .schema-grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
-.schema-card {{ background: var(--osso-claro); border: 3px solid var(--preto); border-radius: 0; padding: 0.85rem 0.95rem;
-    box-shadow: 5px 5px 0 var(--preto); }}
+.schema-card {{ background: var(--osso-claro); border: 1px solid rgba(10,10,10,.16); border-radius: 14px; padding: 0.85rem 0.95rem;
+    box-shadow: 0 2px 14px rgba(10,10,10,.08); }}
 .schema-card--missing {{ background: var(--laranja); }}
-.schema-card__q {{ font-family: var(--display); font-size: 1.25rem; font-weight: 900; text-transform: uppercase;
+.schema-card__q {{ font-family: var(--display); font-size: 1.25rem; font-weight: 900; 
     line-height: 1; margin-bottom: 0.45rem; color: var(--preto); }}
 .schema-card__tbl {{ font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; font-weight: 800; color: var(--preto);
-    background: #ffffff; border: 2px solid var(--preto); padding: 0.1rem 0.4rem; display: inline-block; margin-bottom: 0.4rem;
+    background: #ffffff; border: 1px solid rgba(10,10,10,.16); padding: 0.1rem 0.4rem; display: inline-block; margin-bottom: 0.4rem;
     word-break: break-all; }}
 .schema-card__pk {{ font-size: 0.85rem; color: var(--suave); line-height: 1.4; }}
 .schema-card--missing .schema-card__pk {{ color: var(--preto); }}
 
-.feed-list {{ list-style: none; padding: 0; margin: 0.4rem 0 0; border: 3px solid var(--preto); background: var(--osso-claro);
-    box-shadow: 5px 5px 0 var(--preto); }}
-.feed-item {{ padding: 0.6rem 0.85rem; border-bottom: 2px solid var(--preto); display: flex; flex-direction: column; gap: 0.2rem; }}
+.feed-list {{ list-style: none; padding: 0; margin: 0.4rem 0 0; border: 1px solid rgba(10,10,10,.16); background: var(--osso-claro);
+    box-shadow: 0 2px 14px rgba(10,10,10,.08); }}
+.feed-item {{ padding: 0.6rem 0.85rem; border-bottom: 1px solid rgba(10,10,10,.16); display: flex; flex-direction: column; gap: 0.2rem; }}
 .feed-item:last-child {{ border-bottom: none; }}
 @media (min-width: 640px) {{ .feed-item {{ flex-direction: row; justify-content: space-between; align-items: center; gap: 0.75rem; }} }}
 .feed-item__main {{ font-size: 0.95rem; min-width: 0; overflow-wrap: anywhere; }}
@@ -209,16 +209,16 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
 .novo {{ animation: entra 0.7s cubic-bezier(0.16, 1, 0.3, 1); }}
 
 .step-header {{ display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0 0.25rem; }}
-.step-num {{ width: 34px; height: 34px; background: var(--laranja); color: var(--preto); border: 3px solid var(--preto);
+.step-num {{ width: 34px; height: 34px; background: var(--laranja); color: var(--preto); border: 1px solid rgba(10,10,10,.16);
     font-family: var(--display); font-weight: 900; font-size: 1.2rem; display: inline-flex; align-items: center;
     justify-content: center; flex-shrink: 0; }}
 
 [data-testid="stGraphVizChart"], [data-testid="stVegaLiteChart"], [data-testid="stDataFrame"] {{
-    overflow-x: auto; background: var(--osso-claro); border: 3px solid var(--preto); border-radius: 0; padding: 0.5rem; }}
-[data-testid="stVerticalBlockBorderWrapper"] {{ border: 3px solid var(--preto) !important; border-radius: 0 !important;
+    overflow-x: auto; background: var(--osso-claro); border: 1px solid rgba(10,10,10,.16); border-radius: 14px; padding: 0.5rem; }}
+[data-testid="stVerticalBlockBorderWrapper"] {{ border: 1px solid rgba(10,10,10,.16) !important; border-radius: 10px !important;
     background: var(--osso-claro); }}
-[data-testid="stAlert"] {{ border: 3px solid var(--preto); border-radius: 0; background: var(--osso-claro); color: var(--preto); }}
-[data-testid="stMetric"] {{ border: 3px solid var(--preto); border-radius: 0; background: var(--osso-claro); padding: 10px 14px; }}
+[data-testid="stAlert"] {{ border: 1px solid rgba(10,10,10,.16); border-radius: 14px; background: var(--osso-claro); color: var(--preto); }}
+[data-testid="stMetric"] {{ border: 1px solid rgba(10,10,10,.16); border-radius: 14px; background: var(--osso-claro); padding: 10px 14px; }}
 [data-testid="stProgress"] > div > div {{ background: var(--laranja) !important; }}
 
 @media (prefers-reduced-motion: reduce) {{
