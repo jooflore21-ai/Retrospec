@@ -45,7 +45,7 @@ CSS = """
     box-shadow: 0 2px 14px rgba(10,10,10,.08);
     justify-content: center;
 }
-[class*="st-key-sl_dark_abertura"] { background: var(--laranja); }
+[class*="st-key-sl_dark_abertura"] { background: var(--grad); }
 [class*="st-key-sl_dark_fecho"] { background: var(--preto); border-color: var(--preto); box-shadow: 0 8px 30px rgba(10,10,10,.18); }
 [class*="st-key-sl_dark_fecho"] h2, [class*="st-key-sl_dark_fecho"] strong { color: #ffffff; }
 [class*="st-key-sl_dark_fecho"] p, [class*="st-key-sl_dark_fecho"] li { color: #e7e2d6; }
@@ -67,12 +67,12 @@ CSS = """
 [class*="st-key-sl_"] .ap-big small { font-family: var(--texto); font-size: 0.26em; font-weight: 700; color: var(--suave);
     margin-left: 0.6rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .ap-ms { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 800; color: var(--preto);
-    background: var(--laranja); padding: 0 0.35rem; }
+    background: var(--grad); padding: 0 0.35rem; }
 .ap-map { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 1.02rem; border: 1px solid rgba(10,10,10,.16); }
 .ap-map th { text-align: left; font-family: var(--display); font-weight: 900; font-size: 1.15rem; 
     background: var(--preto); color: #ffffff; padding: 0.5rem 0.8rem; }
 .ap-map td { padding: 0.65rem 0.8rem; border-bottom: 1px solid rgba(10,10,10,.16); vertical-align: top; color: var(--preto); }
-.ap-map tr.falta td { background: var(--laranja); }
+.ap-map tr.falta td { background: var(--grad); }
 .ap-passos { margin: 0.6rem 0 0; padding: 0; list-style: none; border: 1px solid rgba(10,10,10,.16); background: #ffffff; }
 .ap-passos li { display: flex; gap: 0.9rem; align-items: baseline; padding: 0.55rem 0.8rem; border-bottom: 1px solid rgba(10,10,10,.16);
     color: var(--preto); }
@@ -85,7 +85,7 @@ CSS = """
     gap: 2px; background: var(--osso-claro); border: 1px solid rgba(10,10,10,.16); padding: 6px; box-shadow: 0 2px 14px rgba(10,10,10,.08); }
 .ap-rail a { font-family: var(--display); font-size: 1rem; font-weight: 800;  color: var(--preto);
     text-decoration: none; padding: 3px 10px; white-space: nowrap; }
-.ap-rail a:hover, .ap-rail a:focus-visible { background: var(--laranja); outline: none; }
+.ap-rail a:hover, .ap-rail a:focus-visible { background: var(--grad); outline: none; }
 @media (min-width: 1280px) { .ap-rail { display: flex; } }
 .ap-ancora { position: relative; top: 0; height: 0; }
 </style>
