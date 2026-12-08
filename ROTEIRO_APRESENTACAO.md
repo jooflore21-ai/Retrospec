@@ -10,7 +10,7 @@ docker compose up -d            # esperar "healthy" em docker ps
 cd py ; python smoke_test.py ; cd ..
 streamlit run app/painel.py     # deixar aberto em http://localhost:8501
 ```
-Abrir tambem um terminal com `docker exec -it retrospectiva-cassandra cqlsh -k retrospectiva`.
+O painel abre na **Apresentacao** (paginas que rolam, na mesma ordem deste roteiro). O botao **Demonstracao** no topo troca para as abas ao vivo. Abrir tambem um terminal com `docker exec -it retrospectiva-cassandra cqlsh -k retrospectiva`.
 
 ## Divisao
 | # | Quem | O que mostra | Tempo |
@@ -23,25 +23,25 @@ Abrir tambem um terminal com `docker exec -it retrospectiva-cassandra cqlsh -k r
 
 ## 1. Banco funcionando e modelagem
 - `docker ps` (container `retrospectiva-cassandra`, healthy). No cqlsh: `DESCRIBE TABLES;` (6 tabelas).
-- Painel, tela **Arquitetura**: "no Cassandra o modelo nasce da pergunta; uma tabela por pergunta e os dados se repetem de proposito".
-- Dizer: 1 no, RF=1 (RNF01); 30 usuarios, 300 musicas, 4.860 reproducoes (RNF04).
+- Painel, **Apresentacao** (paginas "O banco" e "Gravacao") ou aba **Arquitetura** em Demonstracao: "no Cassandra o modelo nasce da pergunta; uma tabela por pergunta e os dados se repetem de proposito".
+- Dizer: 1 no, RF=1 (RNF01); 30 usuarios, 300 musicas, 6.300+ reproducoes (RNF04; o numero cresce com os testes e aparece na abertura da Apresentacao).
 
 ## 2. Inserir, atualizar, excluir (+ simulador)
 - No cqlsh, colar `cql/04_crud_demo.cql` por partes: INSERT do usuario, UPDATE do nome, INSERT de uma reproducao, DELETE da reproducao e do usuario.
-- Painel, tela **Ao vivo**: ligar "Simular trafego" (RF06). Mostrar vazao (~10/s), latencia (~5 ms) e os contadores subindo (atualizacao).
+- Painel, **Demonstracao > Ao vivo**: ligar "Simular trafego" (RF06). Mostrar vazao (~10/s), latencia (~5 ms) e os contadores subindo (atualizacao).
 - Ponto de atencao: ao excluir uma reproducao, o historico muda mas os contadores **nao** (dado derivado).
 
 ## 3. Perguntas 1 e 2
-- **P1** (ultimas 20 do mes): painel **Retrospectiva do usuario** ou `python retrospectiva_cli.py <usuario> --ultimas 20`. Dizer: le uma particao so `(usuario_id, ano_mes)`. RF03 pede 30: `--ultimas 30` tambem funciona.
-- **P2** (retrospectiva): botao "Gerar retrospectiva": top 5 musicas, top 5 artistas e minutos totais. O ranking e feito no app porque o Cassandra nao ordena por counter.
-- O usuario e a musica sao os que a **banca escolher**: sabem trocar no painel (seletor "Usuario em foco") ou no CLI.
+- **P1** (ultimas 20 do mes): painel (Apresentacao, pagina "Ultimas 20", ou Demonstracao > Retrospectiva) ou `python retrospectiva_cli.py <usuario> --ultimas 20`. Dizer: le uma particao so `(usuario_id, ano_mes)`. RF03 pede 30: `--ultimas 30` tambem funciona.
+- **P2** (retrospectiva): botao "Gerar retrospectiva" (Demonstracao > Retrospectiva) ou a pagina "Retrospectiva" da Apresentacao: top 5 musicas, top 5 artistas e minutos totais. O ranking e feito no app porque o Cassandra nao ordena por counter.
+- O usuario e a musica sao os que a **banca escolher**: sabem trocar no painel (seletor "Usuario em foco" no cabecalho) ou no CLI.
 
 ## 4. Perguntas 3 e 4
-- **P3** (musica por dia na ultima semana): painel **Musica por dia** ou `python por_dia_cli.py <musica_id>`.
-- **P4** (quem ouviu o artista X): painel **Pergunta 4**, passo 1 mostra o erro `InvalidRequest ... ALLOW FILTERING`; passo 2 cria `usuarios_por_artista (PK artista, usuario_id)`; passo 3 consulta. Dizer: "a tabela nao existia porque a pergunta nao estava prevista; no Cassandra se cria uma tabela nova para cada pergunta nova".
+- **P3** (musica por dia na ultima semana): painel (pagina "Por dia" da Apresentacao ou Demonstracao > Musica por dia) ou `python por_dia_cli.py <musica_id>`.
+- **P4** (quem ouviu o artista X): painel (Demonstracao > Pergunta 4), passo 1 mostra o erro `InvalidRequest ... ALLOW FILTERING`; passo 2 cria `usuarios_por_artista (PK artista, usuario_id)`; passo 3 consulta. Dizer: "a tabela nao existia porque a pergunta nao estava prevista; no Cassandra se cria uma tabela nova para cada pergunta nova".
 
 ## 5. Desempenho e fechamento
-- Painel **Desempenho** (botao "Executar benchmark") ou o README: gravacao ~5 ms, retrospectiva ~7 ms de media (RNF05).
+- Painel (pagina "Desempenho" da Apresentacao ou Demonstracao > Desempenho; botao "Executar benchmark") ou o README: gravacao ~5-9 ms, retrospectiva ~7-15 ms de media (RNF05; varia com a maquina e o volume de dados).
 - Contar a historia: o relacional travou somando milhoes de reproducoes; aqui a escrita nao tem lock e os contadores evitam `SUM` sobre milhoes de linhas.
 - Limitacoes (falar antes que perguntem): counters nao sao idempotentes (retry pode contar duas vezes); 1 no nao demonstra replicacao; dados sinteticos.
 
@@ -57,4 +57,4 @@ Abrir tambem um terminal com `docker exec -it retrospectiva-cassandra cqlsh -k r
 - Plano B: usar os CLIs em `py/` e as capturas em `prints/`.
 
 ## Entrega
-Scripts: `cql/` e `py/`. Capturas: `prints/`. Repositorio: https://github.com/jooflore21-ai/Retrospec
+Scripts: `cql/` e `py/`. Capturas: `prints/` (painel_00 a 06 no visual atual; terminal_01 a 09). Repositorio: https://github.com/jooflore21-ai/Retrospec
