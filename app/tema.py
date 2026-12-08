@@ -132,8 +132,8 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
 [class*="st-key-cab_topo"] button[role="radio"] {{ border: 3px solid #ffffff !important; box-shadow: none !important;
     border-radius: 0 !important; background: transparent !important; color: #ffffff !important;
     font-family: var(--display) !important; font-weight: 800 !important; text-transform: uppercase;
-    letter-spacing: 0.05em; padding: 0.2rem 1.1rem !important; margin: 0 -3px 0 0 !important; }}
-[class*="st-key-cab_topo"] button[role="radio"] p {{ font-family: var(--display) !important; font-size: 1.25rem !important; color: inherit !important; }}
+    letter-spacing: 0.05em; padding: 0.15rem 0.8rem !important; margin: 0 -3px 0 0 !important; }}
+[class*="st-key-cab_topo"] button[role="radio"] p {{ font-family: var(--display) !important; font-size: 1.1rem !important; color: inherit !important; }}
 [class*="st-key-cab_topo"] button[role="radio"][aria-checked="true"] {{
     background: var(--laranja) !important; color: var(--preto) !important; border-color: var(--laranja) !important; z-index: 1; }}
 [class*="st-key-cab_secoes"] [data-testid="stWidgetLabel"] {{ display: none; }}
@@ -152,7 +152,7 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
 [data-testid="stAlert"], [data-testid="stAlert"] > div, [data-testid="stAlertContainer"] {{ background: var(--osso-claro) !important; }}
 [data-testid="stAlert"] * {{ color: var(--preto) !important; }}
 [class*="st-key-cab_topo"] [data-testid="stButtonGroup"] {{ margin-right: 0; max-width: 100%; }}
-[class*="st-key-cab_topo"] {{ overflow: hidden; }}
+
 
 /* ---------- kpis, cards e blocos (classes usadas pelo painel) ---------- */
 .badge-row {{ display: flex; flex-wrap: wrap; gap: 0.4rem; }}
