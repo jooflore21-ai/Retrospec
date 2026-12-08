@@ -225,7 +225,7 @@ def _resetar_delta_usuario():
 # ------------------------------------------------------------------ cabecalho: marca + troca de modo
 with st.container(key="cab"):
     with st.container(key="cab_topo"):
-        st.markdown("<p class='marca'>Retrospectiva<b>/</b>2026</p>", unsafe_allow_html=True)
+        st.markdown(tema.logo_html(ANO), unsafe_allow_html=True)
         modo = st.pills(
             "Modo", MODOS, default=MODOS[0], selection_mode="single", required=True, key="modo",
             label_visibility="collapsed",

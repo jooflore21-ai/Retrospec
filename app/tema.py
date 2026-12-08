@@ -32,6 +32,40 @@ def _font_faces() -> str:
     )
 
 
+@lru_cache(maxsize=1)
+def _icone_ondas_b64() -> str:
+    """Emblema vetorial: 5 barras acusticas / colunares (streaming + wide-column Cassandra)."""
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36" width="44" height="36">'
+        '<rect x="3" y="17" width="5" height="14" rx="2.5" fill="#0B0B0B"/>'
+        '<rect x="11.5" y="8" width="5" height="24" rx="2.5" fill="#0B0B0B"/>'
+        '<rect x="20" y="3" width="5" height="30" rx="2.5" fill="#0B0B0B"/>'
+        '<rect x="28.5" y="11" width="5" height="20" rx="2.5" fill="#0B0B0B"/>'
+        '<rect x="37" y="6" width="5" height="26" rx="2.5" fill="#0B0B0B"/>'
+        "</svg>"
+    )
+    return base64.b64encode(svg.encode("utf-8")).decode("ascii")
+
+
+@lru_cache(maxsize=4)
+def logo_html(ano: int = 2026) -> str:
+    """Cartucho retangular horizontal (3 modulos: emblema sonoro | wordmark | canhoto de edicao)."""
+    icone = _icone_ondas_b64()
+    return (
+        f"<div class='marca-cartucho' role='img' aria-label='Retrospectiva {ano} — Streaming em Apache Cassandra (NoSQL)'>"
+        f"<span class='marca-icone'><img src='data:image/svg+xml;base64,{icone}' alt='' /></span>"
+        f"<span class='marca-miolo'>"
+        f"<span class='marca-kicker'><i class='marca-dot'></i>RETROSPECTIVA · STREAMING</span>"
+        f"<span class='marca-titulo'>CASSANDRA</span>"
+        f"</span>"
+        f"<span class='marca-canhoto'>"
+        f"<span class='marca-edicao'>EDIÇÃO</span>"
+        f"<span class='marca-ano'>{ano}</span>"
+        f"</span>"
+        f"</div>"
+    )
+
+
 def registrar_altair():
     """Tema dos graficos: sem moldura, tipografia do painel, barras pretas."""
     def raw():
@@ -125,9 +159,70 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
     [class*="st-key-cab_topo"] {{ padding: 0.5rem 0.9rem; flex-wrap: wrap; }}
     [class*="st-key-cab_secoes"] {{ padding: 0.5rem 0.9rem; }}
 }}
-.marca {{ font-family: var(--display); font-weight: 900; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1;
-    text-transform: uppercase; color: #ffffff; letter-spacing: 0.01em; white-space: nowrap; margin: 0; }}
-.marca b {{ color: var(--laranja); font-weight: 900; }}
+/* ---------- Logo retangular horizontal (cartucho 3 modulos) ---------- */
+[class*="st-key-cab_topo"] [data-testid="stMarkdownContainer"],
+[class*="st-key-cab_topo"] [data-testid="stMarkdownContainer"] p {{ margin: 0 !important; padding: 0 !important; line-height: 1 !important; }}
+.marca-cartucho {{
+    display: inline-flex; align-items: stretch; height: 54px;
+    border-radius: 10px; border: 1.5px solid rgba(240, 236, 226, 0.34);
+    background: #141414; overflow: hidden; position: relative;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4); user-select: none;
+}}
+.marca-icone {{
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 52px; background: var(--grad); border-right: 1.5px solid #0B0B0B; flex-shrink: 0;
+}}
+.marca-icone img {{ width: 32px; height: 26px; display: block; }}
+.marca-miolo {{
+    display: inline-flex; flex-direction: column; justify-content: center;
+    padding: 3px 15px 2px 13px; background: #141414; white-space: nowrap;
+}}
+.marca-kicker {{
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--corpo) !important; font-size: 0.66rem !important; font-weight: 800 !important;
+    letter-spacing: 0.16em !important; text-transform: uppercase; color: #CFC9BC !important; line-height: 1 !important;
+    margin-bottom: 5px;
+}}
+@keyframes pulsoMarca {{ 0%, 100% {{ opacity: 1; transform: scale(1); }} 50% {{ opacity: 0.45; transform: scale(0.82); }} }}
+.marca-dot {{
+    width: 6px; height: 6px; border-radius: 999px; background: var(--laranja);
+    box-shadow: 0 0 0 3px rgba(228, 80, 15, 0.28); display: inline-block;
+    animation: pulsoMarca 2.4s ease-in-out infinite;
+}}
+.marca-titulo {{
+    font-family: var(--display) !important; font-size: 1.75rem !important; font-weight: 900 !important;
+    letter-spacing: 0.1em !important; text-transform: uppercase; color: #FBF9F4 !important; line-height: 0.92 !important;
+}}
+.marca-canhoto {{
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 3px 13px 2px; min-width: 68px; background: var(--osso);
+    border-left: 1.5px dashed rgba(11, 11, 11, 0.34); position: relative; white-space: nowrap;
+}}
+.marca-canhoto::before, .marca-canhoto::after {{
+    content: ""; position: absolute; left: -5px; width: 8px; height: 8px;
+    border-radius: 999px; background: var(--preto);
+}}
+.marca-canhoto::before {{ top: -5px; }}
+.marca-canhoto::after {{ bottom: -5px; }}
+.marca-edicao {{
+    font-family: var(--corpo) !important; font-size: 0.64rem !important; font-weight: 800 !important;
+    letter-spacing: 0.16em !important; text-transform: uppercase; color: var(--laranja-txt) !important; line-height: 1 !important;
+    margin-bottom: 5px;
+}}
+.marca-ano {{
+    font-family: var(--display) !important; font-size: 1.62rem !important; font-weight: 900 !important;
+    letter-spacing: 0.04em !important; color: var(--preto) !important; line-height: 0.92 !important;
+}}
+@media (max-width: 640px) {{
+    .marca-cartucho {{ height: 46px; }}
+    .marca-icone {{ width: 42px; }}
+    .marca-icone img {{ width: 26px; height: 21px; }}
+    .marca-miolo {{ padding: 2px 10px; }}
+    .marca-kicker, .marca-edicao {{ font-size: 0.54rem !important; letter-spacing: 0.1em !important; }}
+    .marca-titulo {{ font-size: 1.35rem !important; letter-spacing: 0.06em !important; }}
+    .marca-canhoto {{ min-width: 54px; padding: 2px 9px; }}
+    .marca-ano {{ font-size: 1.32rem !important; }}
+}}
 [class*="st-key-cab_topo"] [data-testid="stButtonGroup"] {{ margin-left: auto; }}
 [class*="st-key-cab_topo"] > [data-testid="stElementContainer"] {{ flex: 0 0 auto !important; width: max-content !important; max-width: none !important; }}
 [class*="st-key-cab_topo"] > [data-testid="stElementContainer"]:has([data-testid="stButtonGroup"]) {{ margin-left: auto; }}
