@@ -8,6 +8,7 @@ import random
 import statistics
 import sys
 import time
+import types
 from datetime import timedelta
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "py"))
@@ -54,13 +55,16 @@ st.markdown("""
 <style>
 /* ---------- Mobile-first layout & tipografia ---------- */
 .block-container {
-    padding: 0.9rem 0.85rem 3.5rem;
+    padding: 3.5rem 0.9rem 3.5rem;
     max-width: 1200px;
 }
 @media (min-width: 768px) {
     .block-container {
-        padding: 1.6rem 2rem 3rem;
+        padding: 3.5rem 2rem 3rem;
     }
+}
+hr {
+    margin: 0.9rem 0 !important;
 }
 
 h1, h2, h3 {
@@ -411,14 +415,25 @@ def get_repo():
 def carregar_catalogo():
     r = get_repo()
     usuarios = {u.usuario_id: u.nome for u in r.listar_usuarios()}
-    musicas = r.listar_musicas()
+    # Converte Row dinamico do cassandra-driver para dict puro (serializavel por st.cache_data)
+    musicas = [
+        {
+            "musica_id": m.musica_id,
+            "titulo": m.titulo,
+            "artista": m.artista,
+            "genero": m.genero,
+            "duracao_seg": m.duracao_seg,
+        }
+        for m in r.listar_musicas()
+    ]
     return usuarios, musicas
 
 
 # ------------------------------------------------------------------ conexao resiliente
 try:
     repo = get_repo()
-    USUARIOS, LISTA_MUSICAS = carregar_catalogo()
+    USUARIOS, _musicas_raw = carregar_catalogo()
+    LISTA_MUSICAS = [types.SimpleNamespace(**m) for m in _musicas_raw]
 except Exception:
     st.error("Não foi possível conectar ao Apache Cassandra em `localhost:9042`.")
     st.markdown(
