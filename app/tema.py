@@ -155,7 +155,7 @@ div[data-baseweb="select"] > div, [data-testid="stTextInput"] input, [data-testi
 }}
 [class*="st-key-cab_secoes"] {{ background: var(--osso); border-bottom: 1px solid rgba(10,10,10,.16); padding: 0.6rem 2rem; gap: 0.4rem !important; }}
 @media (max-width: 767px) {{
-    [data-testid="stLayoutWrapper"]:has(> .st-key-cab) {{ margin: 0 -0.9rem; width: calc(100% + 1.8rem) !important; max-width: none !important; }}
+    [data-testid="stLayoutWrapper"]:has(> .st-key-cab) {{ position: static !important; margin: 0 -0.9rem; width: calc(100% + 1.8rem) !important; max-width: none !important; }}
     [class*="st-key-cab_topo"] {{ padding: 0.5rem 0.9rem; flex-wrap: wrap; }}
     [class*="st-key-cab_secoes"] {{ padding: 0.5rem 0.9rem; }}
 }}

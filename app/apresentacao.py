@@ -35,6 +35,7 @@ SLIDES = [
 CSS = """
 <style>
 [data-testid="stMain"] { scroll-snap-type: y proximity; scroll-behavior: smooth; scroll-padding-top: 170px; }
+@media (max-width: 767px) { [data-testid="stMain"] { scroll-padding-top: 12px; scroll-snap-type: none; } }
 [class*="st-key-sl_"] {
     scroll-snap-align: start;
     min-height: min(82vh, 760px); border-radius: 22px;
